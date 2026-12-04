@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.bensal.tvlauncher"
     compileSdk = 34
-    defaultConfig { applicationId = "com.bensal.tvlauncher"; minSdk = 26; targetSdk = 34; versionCode = 1; versionName = "0.1" }
+    defaultConfig { applicationId = "com.bensal.tvlauncher"; minSdk = 26; targetSdk = 34; versionCode = 2; versionName = "2.7" }
     buildFeatures { compose = true }
     val ksFile = System.getenv("KEYSTORE_FILE")
     if (ksFile != null) {

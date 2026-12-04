@@ -895,7 +895,7 @@ fun About() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("PadVision", fontSize = 40.sp, fontWeight = FontWeight.Bold)
         Text("Live TV and M3U playlist player for tablets")
-        Text("Version 2.6", color = Color.LightGray)
+        Text("Version 2.7", color = Color.LightGray)
         Spacer(Modifier.height(12.dp))
         Text("Created by Bensal", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text("Device: ${Build.MANUFACTURER} ${Build.MODEL}", color = Color.LightGray)
@@ -1035,7 +1035,9 @@ fun App(store: Store, ti: Int, isPhone: Boolean = false, onProfile: (Int) -> Uni
                                 items(shown.take(300)) { c ->
                                     val (n, x) = nowNext(c)
                                     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { playing = c }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                        Text(c.name, Modifier.width(220.dp), maxLines = 1, fontWeight = FontWeight.Bold)
+                                        AsyncImage(c.logo, null, Modifier.size(32.dp).clip(RoundedCornerShape(4.dp)).padding(end = 0.dp))
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(c.name, Modifier.width(180.dp), maxLines = 1, fontWeight = FontWeight.Bold)
                                         Column {
                                             Text(n?.let { "${HM.format(Date(it.start))}-${HM.format(Date(it.stop))}  ${it.title}" } ?: "No guide data", maxLines = 1)
                                             if (x != null) Text("Next ${HM.format(Date(x.start))}  ${x.title}", maxLines = 1, fontSize = 12.sp, color = Color.LightGray)
@@ -1461,6 +1463,7 @@ fun PlayerScreen(list: List<Channel>, start: Channel, onBack: () -> Unit, favs: 
                 TextButton(onClick = { sleepMin = listOf(0, 15, 30, 60)[(listOf(0, 15, 30, 60).indexOf(sleepMin) + 1) % 4] }) {
                     Text(if (sleepMin == 0) "Sleep" else "Sleep ${sleepMin}m")
                 }
+                TextButton(onClick = { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "${cur.name}\n${cur.url}") }, "Share channel")) }) { Text("Share") }
                 TextButton(onClick = { runCatching { (ctx as Activity).enterPictureInPictureMode(PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9)).build()) } }) { Text("PiP") }
                 TextButton(onClick = onBack) { Text("✕") }
             }
@@ -1486,8 +1489,12 @@ fun PlayerScreen(list: List<Channel>, start: Channel, onBack: () -> Unit, favs: 
         )
         if (panel) LazyColumn(Modifier.align(Alignment.CenterEnd).width(300.dp).fillMaxHeight().background(Color(0xDD000000)).padding(8.dp)) {
             items(list) { c ->
-                Text(c.name, Modifier.fillMaxWidth().clickable { cur = c; panel = false }.padding(10.dp), maxLines = 1,
-                    color = if (c.url == cur.url) MaterialTheme.colorScheme.primary else Color.White)
+                Row(Modifier.fillMaxWidth().clickable { cur = c; panel = false }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    AsyncImage(c.logo, null, Modifier.size(28.dp).clip(RoundedCornerShape(4.dp)))
+                    Spacer(Modifier.width(8.dp))
+                    Text(c.name, Modifier.weight(1f), maxLines = 1,
+                        color = if (c.url == cur.url) MaterialTheme.colorScheme.primary else Color.White)
+                }
             }
         }
     }
