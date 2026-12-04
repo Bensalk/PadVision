@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.9
+- Added Malayalam Channels to Extra Sources
+
 ## 2.8
 - Added 9 new Extra Sources:
   - **Outside GitHub:** Tubi TV, Rakuten TV (via mjh.nz)
