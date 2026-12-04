@@ -752,8 +752,17 @@ fun Settings(store: Store, ti: Int, onTheme: (Int) -> Unit, onProfile: (Int) -> 
             "Samsung TV Plus (All regions)" to "https://i.mjh.nz/SamsungTVPlus/all.m3u8",
             "Plex TV (All regions)" to "https://i.mjh.nz/Plex/all.m3u8",
             "Stirr TV" to "https://i.mjh.nz/Stirr/all.m3u8",
+            "Tubi TV" to "https://i.mjh.nz/Tubi/all.m3u8",
+            "Rakuten TV (All regions)" to "https://i.mjh.nz/Rakuten/all.m3u8",
             "Korean Channels" to "https://iptv-org.github.io/iptv/languages/kor.m3u",
-            "Music Channels (Global)" to "https://iptv-org.github.io/iptv/categories/music.m3u"
+            "Hindi Channels" to "https://iptv-org.github.io/iptv/languages/hin.m3u",
+            "Music Channels (Global)" to "https://iptv-org.github.io/iptv/categories/music.m3u",
+            "News Channels (Global)" to "https://iptv-org.github.io/iptv/categories/news.m3u",
+            "Movies (Global)" to "https://iptv-org.github.io/iptv/categories/movies.m3u",
+            "Kids Channels (Global)" to "https://iptv-org.github.io/iptv/categories/kids.m3u",
+            "Sports (Global)" to "https://iptv-org.github.io/iptv/categories/sports.m3u",
+            "Documentary (Global)" to "https://iptv-org.github.io/iptv/categories/documentary.m3u",
+            "Entertainment (Global)" to "https://iptv-org.github.io/iptv/categories/entertainment.m3u"
         ).forEach { (name, url) ->
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -895,7 +904,7 @@ fun About() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("PadVision", fontSize = 40.sp, fontWeight = FontWeight.Bold)
         Text("Live TV and M3U playlist player for tablets")
-        Text("Version 2.7", color = Color.LightGray)
+        Text("Version 2.8", color = Color.LightGray)
         Spacer(Modifier.height(12.dp))
         Text("Created by Bensal", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text("Device: ${Build.MANUFACTURER} ${Build.MODEL}", color = Color.LightGray)
